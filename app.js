@@ -89,6 +89,7 @@ const LANGUAGES = [
 const TEXTS = {
   GER: {
     htmlLang: 'de',
+    about: 'Der Salus Global Club ist ein kostenfreier Club mit Produktpartnern für Bitcoin-Mining (Aionas21), Copy Trading (tegasFX) und Edelmetalle (Auvesta). Verträge und Zahlungen laufen direkt mit dem jeweiligen Anbieter. Salus hält kein Kundengeld.',
     title: 'Webinare & Kanäle',
     desc: 'Willkommen. Wissen ist der Schlüssel zu deinem Erfolg. Nimm an unseren wöchentlichen '
         + 'Webinaren und Live-Trainings teil, um dein Geschäft aufzubauen, dein Team zu entwickeln '
@@ -276,12 +277,17 @@ function renderCard(item, kind) {
 
   /* Englisch ist der Standard. Überschrift und Absatz kommen aus index.html —
      dort werden sie gepflegt, deshalb hier nur einmal beim Start ablesen. */
+  /* Fußzeile „Über Salus": Englisch aus index.html, Deutsch aus TEXTS.GER.about,
+     alle anderen Sprachen bleiben englisch */
+  const aboutEl = document.getElementById('about');
+
   const DEFAULT = {
     htmlLang: 'en',
     title: anchor.textContent,
     desc: descEl.textContent,
     inWord: 'in',
     sessions: (n) => (n === 1 ? '1 session' : n + ' sessions'),
+    about: aboutEl.textContent,
     calTitle: 'Add the sessions to your calendar',
     cal: { kunden: 'Calendar for customers', influencer: 'Calendar for influencers' },
     /* ALL-Ansicht: Flagge + zwei Knöpfe je Zeile, lange Texte passen am Handy nicht */
@@ -393,6 +399,8 @@ function renderCard(item, kind) {
     anchor.textContent = t.title;
     descEl.textContent = t.desc;
     section.lang = t.htmlLang;
+    aboutEl.textContent = t.about || DEFAULT.about;
+    aboutEl.lang = t.about ? t.htmlLang : 'en';
 
     list.textContent = '';
     renderCalendars(t);

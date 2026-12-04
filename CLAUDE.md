@@ -17,6 +17,7 @@ Live: https://bio.salusglobal.club
 | Telegram-Kanäle | `app.js`, Array `TELEGRAM` |
 | Vorschaubilder | `assets/*.jpg` — quadratisch, 240×240 JPEG, ≤ ~50 KB, **schwarzer Hintergrund** |
 | Beschreibungstext (englisch), Social-Links, Logo, Footer | `index.html` |
+| „Was ist Salus Global Club" (seit 04.12.2026, für Google/Bing/KI) | Derselbe Text an 4 Stellen gleich halten: `index.html` (`meta description`/`og:description`, unsichtbarer `application/ld+json`-Block, Fußzeile `#about` englisch) und `app.js` `TEXTS.GER.about` (deutsch, erscheint bei Filter GER). Bewusst KEIN versteckter Text (Google wertet das als Manipulation), sondern strukturierte Daten + sichtbare Fußzeile. Schreibweise „tegasFX" |
 | Deutsche, spanische und portugiesische Fassung von Überschrift und Beschreibungstext (erscheint nur bei aktivem GER-, ESP- bzw. POR-Filter) | `app.js`, Tabelle `TEXTS` — englischer Text steht weiterhin in `index.html` und wird von dort gelesen; ENG und HIN fallen automatisch darauf zurück |
 | Beschriftung unter dem Kartentitel („Join on Zoom" / „Per Zoom teilnehmen" / „Unirse por Zoom" / „Participar via Zoom") | `app.js`, Tabelle `JOIN` — richtet sich nach dem `lang`-Feld des Termins, NICHT nach dem Filter; Sprachen ohne Eintrag (ENG, HIN) bekommen `JOIN_DEFAULT` auf Englisch |
 | Farben / Fonts / Design | `style.css` (alles über CSS-Variablen im `:root`-Block; je ein Block Dark/Light) |
