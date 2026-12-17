@@ -50,7 +50,7 @@ Abonnierbare Kalender (19.10.2026, Wunsch Claudio):
 - Je Sprache ein Kalender für **Kunden** und einer für **Influencer**. Zuordnung über `cal` in `WEBINARS`:
   Produktpräsentationen = Kunden; Business Präsentation Dienstag 9:30 (GER) = beide;
   übrige Business-Präsentationen (auch NLD/MKD/ALB), Leader und Starter Training = Influencer.
-  Community Calls DE/EN am 23.11.2026 ganz entfernt. POR seit 23.11.2026 nur noch Mo/Mi/Fr je 19:00. Kalender ohne Termine werden weder erzeugt noch als Knopf gezeigt.
+  Community Calls DE/EN am 23.11.2026 ganz entfernt. Ungarischer Call am 17.12.2026 entfernt (Telegram-Kanal HUN bleibt). POR seit 23.11.2026 nur noch Mo/Mi/Fr je 19:00. Kalender ohne Termine werden weder erzeugt noch als Knopf gezeigt. War ein Kalender schon veröffentlicht, bleibt die Datei leer bestehen (nie löschen), damit die Termine bei Abonnenten sauber verschwinden (z. B. `influencer-hun.ics` seit 17.12.2026).
 - Statische `.ics`-Dateien, bewusst KEINE GitHub Action (Runner-Engpass, siehe unten).
 - **Alle Serien enden am 31.12.2026** (`END` in `kalender/erzeugen.py`, Entscheidung 28.10.2026):
   Die Termine für 2027 werden über die Feiertage neu abgestimmt. Danach `END` weiterschieben,
