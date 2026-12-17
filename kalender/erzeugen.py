@@ -256,10 +256,17 @@ def main():
             path.write_bytes(calendar(f'{prefix} {lang_name}', items).encode('utf-8'))
             written.add(path.name)
             print(f'{path.name:24} {prefix} {lang_name}: {len(items)} Termin{"" if len(items) == 1 else "e"}')
+    # Kalender, die schon veröffentlicht waren und keine Termine mehr haben, NICHT löschen:
+    # Abonnenten bekämen sonst einen Fehler und ihr Kalender behielte die alten Termine.
+    # Stattdessen leer weiterführen, dann verschwinden die Termine bei allen von selbst.
+    names = {f'{aud}-{lang.lower()}.ics': f'{prefix} {lang_name}'
+             for lang, lang_name in LANG_NAMES.items() for aud, prefix in AUDIENCES.items()}
     for old in OUT.glob('*.ics'):
         if old.name not in written:
-            old.unlink()
-            print(f'{old.name:24} gelöscht (keine Termine mehr)')
+            if old.name not in names:
+                fail(f'{old.name}: Name passt zu keiner Sprache in LANG_NAMES, bitte prüfen.')
+            old.write_bytes(calendar(names[old.name], []).encode('utf-8'))
+            print(f'{old.name:24} {names[old.name]}: leer (keine Termine mehr, Datei bleibt für Abonnenten)')
 
 
 if __name__ == '__main__':

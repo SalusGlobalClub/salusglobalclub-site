@@ -43,10 +43,10 @@ DTSTART;TZID=Europe/Berlin:20261022T200000
 DURATION:PT60M
 RRULE:FREQ=WEEKLY;BYDAY=TH;UNTIL=20261231T225959Z
 SUMMARY:Business Presentation and Q&A
-LOCATION:https://zoom.us/j/4363761606
-URL:https://zoom.us/j/4363761606
-DESCRIPTION:Join on Zoom: https://zoom.us/j/4363761606\n\nhttps://bio.salus
- global.club
+LOCATION:https://zoom.us/j/95346205331
+URL:https://zoom.us/j/95346205331
+DESCRIPTION:Join on Zoom: https://zoom.us/j/95346205331\n\nhttps://bio.salu
+ sglobal.club
 END:VEVENT
 BEGIN:VEVENT
 UID:46ce156663f5a4ec@bio.salusglobal.club
