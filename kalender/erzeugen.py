@@ -46,7 +46,8 @@ ANCHOR = datetime.date(2026, 10, 19)
 # Letzter Tag, bis zu dem die Serien in den Kalendern stehen. Die Termine für 2027
 # werden über die Feiertage neu abgestimmt (Entscheidung 28.10.2026). Sobald sie
 # feststehen: Datum hier weiterschieben, Termine anpassen, Skript neu ausführen.
-END = datetime.date(2026, 12, 31)
+END = datetime.date(2027, 12, 31)
+# Am 25.12.2026 bis Ende 2027 verlängert (Urbans Fix-Liste).
 # UNTIL muss bei Serien mit TZID in UTC stehen: 31.12. 23:59:59 deutscher Zeit (Winterzeit, UTC+1).
 # Gilt auch für Lissabon-Termine: die letzten liegen dort vor 22:59 Ortszeit.
 UNTIL = (datetime.datetime.combine(END, datetime.time(23, 59, 59))
