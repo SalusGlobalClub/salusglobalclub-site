@@ -51,8 +51,8 @@ const WEBINARS = [
     desc: 'Conhece melhor os produtos e serviços do nosso ecossistema. Formação interativa com diferentes temas, explicações práticas e perguntas e respostas.',
     day: 'WE', time: '19:00', tz: 'Europe/Lisbon', min: 60, cal: ['kunden', 'influencer'] },
   { title: 'Começar Bem | SEXTAS-FEIRAS 19:00 hora de Portugal | 45 Min | com Carlos Repolho', lang: 'POR', url: 'https://us06web.zoom.us/j/82338597067?pwd=UNZGu9Zfma0QPb61gGQbE9nJKxyfS4.1', thumb: 'assets/starter-por.jpg',
-    sub: 'Educação ao Vivo – Tudo o que precisas para começar',
-    desc: 'Aprende a utilizar o Backoffice, o ClubPilot AI e as ferramentas do SALUS GLOBAL CLUB. Descobre como ativar os produtos e dar os primeiros passos no desenvolvimento do teu negócio.',
+    sub: 'Educação ao Vivo: Tudo o que precisas para começar',
+    desc: 'Aprende a utilizar o Back Office, o ClubPilot AI e as ferramentas do SALUS GLOBAL CLUB. Descobre como ativar os produtos e dar os primeiros passos no desenvolvimento do teu negócio.',
     day: 'FR', time: '19:00', tz: 'Europe/Lisbon', min: 45, cal: ['kunden', 'influencer'] },
   { title: 'Business Presentatie en Q&A | ELKE WOENSDAG 19:30 CET | 60 min', lang: 'NLD', url: 'https://zoom.us/j/99193192143?pwd=W313IAS7yOxzl2bI6v63TTeEGQQf0e.1', thumb: 'assets/presentation-nld.jpg',
     day: 'WE', time: '19:30', min: 60, cal: ['influencer'] },
@@ -91,7 +91,7 @@ const TEXTS = {
     title: 'Webinare & Kanäle',
     desc: 'Willkommen. Wissen ist der Schlüssel zu deinem Erfolg. Nimm an unseren wöchentlichen '
         + 'Webinaren und Live-Trainings teil, um dein Geschäft aufzubauen, dein Team zu entwickeln '
-        + 'und neue Interessenten souverän einzuladen. Sei regelmäßig dabei – und erlebe, wie die '
+        + 'und neue Interessenten souverän einzuladen. Sei regelmäßig dabei und erlebe, wie die '
         + 'Dynamik wächst. Verpasse keine wichtigen Updates, Neuigkeiten oder Ankündigungen vom '
         + 'Salus Global Club. Folge unseren Telegram-Kanälen und bleib informiert, wo immer du '
         + 'bist. Schnell, direkt und immer aktuell.',
@@ -199,6 +199,18 @@ const FLAGS = {
 
 const ARROW = '<svg class="card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 
+/* „CET" in den Titeln ist die Winterzeit. Angezeigt wird immer die gerade gültige
+   Bezeichnung für Berlin: CET im Winter, CEST im Sommer (ab 28.03.2027 automatisch).
+   In WEBINARS bleibt „CET" stehen — erzeugen.py liest die Titel unverändert. */
+const BERLIN_TZ = (() => {
+  try {
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', timeZoneName: 'short' })
+      .formatToParts(new Date()).find((x) => x.type === 'timeZoneName');
+    return p && /^CES?T$/.test(p.value) ? p.value : 'CET';
+  } catch (e) { return 'CET'; }
+})();
+function tzLabel(s) { return s.replace(/\bCET\b/g, BERLIN_TZ); }
+
 function renderCard(item, kind) {
   const li = document.createElement('li');
   const a = document.createElement('a');
@@ -224,7 +236,7 @@ function renderCard(item, kind) {
 
   const title = document.createElement('p');
   title.className = 'card__title';
-  title.textContent = parts[0];
+  title.textContent = tzLabel(parts[0]);
   body.appendChild(title);
 
   if (parts.length > 1) {
@@ -232,7 +244,7 @@ function renderCard(item, kind) {
     when.className = 'card__when';
     parts.slice(1).forEach((line, i) => {
       if (i) when.appendChild(document.createElement('br'));
-      when.appendChild(document.createTextNode(line));
+      when.appendChild(document.createTextNode(tzLabel(line)));
     });
     body.appendChild(when);
   }
